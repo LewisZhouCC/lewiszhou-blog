@@ -35,37 +35,29 @@ Within those guardrails, I connected three lightweight loops:
 
 ![Phase 1 Team Agent: A 5-Step Read-Only Closed Loop](/images/boring-agent-loops/loop-en.jpg)
 
-## Real value and four failure modes I had to fix
+## Real value and four design choices that earn team trust
 
 Once these loops were running, they quickly proved their worth on a real production issue that standard infrastructure monitoring completely missed: every container reported healthy and ready, yet a background asynchronous task was stuck in a high-frequency loop hitting a non-retryable error. The watchdog agent traced the log directly to the code entry point, filed a single ticket, and notified the owner. After the engineer fixed and shipped the release, the post-deploy probe confirmed the new containers were clean, the recovery check verified errors dropped to zero, and I added that "unbounded retry on non-retryable errors" pattern to the daily code-audit checklist.
 
-Still, the gap between "wiring up a model" and "having a team actually trust the bot instead of muting it" came down to four concrete failures I hit and fixed:
+Wiring up a model is straightforward. What actually earns long-term team trust—and keeps engineers from muting the bot—comes down to four concrete design choices:
 
 ![Why Teams Mute Alert Bots — And 4 Fixes That Work](/images/boring-agent-loops/pitfalls-en.jpg)
 
-### 1. Failure: letting the model invent deduplication keys caused duplicate tickets
+### 1. Deterministic fingerprints in code plus second-level similarity dedup
 
-At first, I let the agent summarize an error signature into a ticket deduplication key. Across consecutive runs on the same ongoing issue, the model phrased the key slightly differently and created duplicate bug tickets.
+Ticket deduplication never relies on an LLM inventing free-form error keys. The read-only log script computes a deterministic fingerprint from service name and normalized error signature, and the agent passes it verbatim. The ticketing tool adds a second-level similarity check against open tickets for the same service, keeping every ongoing incident anchored to a single clean ticket.
 
-**Fix**: Move deterministic fingerprint generation into code. The read-only log script computes a stable key from service name and normalized error signature, and the agent passes it verbatim. The ticketing script adds a second-level similarity check against open tickets for the same service so one incident maps to one ticket.
+### 2. Business impact, real sanitized logs, and exact code lines at the top
 
-### 2. Failure: ops jargon without raw logs left engineers confused
+Every alert card is structured for the engineer on call: the top fold leads with a concise business impact summary, timestamped sanitized log snippets, exact source file and line pointers, and a clickable ticket link, while operational metadata sits in a single compact footer. Owners immediately understand what broke and where to look without extra back-and-forth.
 
-The first alert card printed aggregated counters and internal routing rule names while dropping the sanitized raw log lines. The assigned engineer could not tell what broke in business terms or where to start looking without someone explaining it verbally.
+### 3. Silent updates on open bugs, waking the channel only when it matters
 
-**Fix**: Invert the card layout. Put a concise business impact summary, timestamped sanitized log snippets, exact source file and line pointers, and a clickable ticket link at the top. Push operational metadata to a single compact footer line.
+When an ongoing error matches an open ticket, hourly observations are appended silently to the ticket while group chat stays quiet. The channel is pinged only for newly created bugs, a 2x error-count escalation, or a single morning digest—preserving full observability without interrupting engineering focus.
 
-### 3. Failure: repeating @mentions every hour on open issues created alert fatigue
+### 4. Status-aware recovery notifications that close the loop cleanly
 
-When a production bug takes several hours to investigate and deploy, pinging the same engineer in group chat every hour guarantees the bot will be muted within a day.
-
-**Fix**: When an ongoing error matches an open ticket, append the hourly observation silently to the ticket and keep group chat quiet. Notify the channel only for newly created bugs, a 2x error-count escalation, or a single morning digest.
-
-### 4. Failure: missing recovery signals—or nagging engineers after manual closure
-
-Going completely silent once errors disappear leaves engineers without confirmation after shipping a fix. Conversely, firing a "please verify and close" recovery alert without checking live ticket status ends up pinging engineers who already closed the ticket manually.
-
-**Fix**: Track active alert fingerprints in a small local state file. When errors return to zero over a clean window, query the live ticket status first: if the ticket is still open, post a recovery note and send a green verification card; if it is already closed, clear local state silently.
+Active alert fingerprints are tracked in a small local state file. When errors drop to zero across a clean window, the workflow queries live ticket status before notifying: if the ticket is still open, it posts a recovery note and sends a green verification card; if the engineer already closed the ticket manually, it clears local state silently without unnecessary nudges.
 
 ## Boundaries and trade-offs
 
