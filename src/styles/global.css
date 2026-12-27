@@ -42,6 +42,7 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
 .writing-section { padding: 1rem 0 2.5rem; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .section-heading h2,
+.projects-section > h2,
 .topics-section > h2 { margin: 0; font-family: var(--body); font-size: 1.25rem; font-weight: 650; line-height: 1.5; letter-spacing: -.015em; }
 .post-list { border-top: 1px solid var(--line); }
 .post-row { display: grid; grid-template-columns: 1fr; gap: .75rem; padding: 1.5rem 0; text-decoration: none; border-bottom: 1px solid var(--line); }
@@ -49,6 +50,18 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
 .post-summary h3 { margin: 0; font-family: var(--body); font-size: 1.125rem; font-weight: 600; line-height: 1.55; letter-spacing: -.015em; }
 .post-summary p { margin: .6rem 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.8; }
 .post-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.projects-section { padding: 0 0 2.75rem; }
+.project-list { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+.project-row { padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+.project-header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+.project-header h3 { margin: 0; font-family: var(--body); font-size: 1.125rem; font-weight: 600; line-height: 1.55; letter-spacing: -.015em; }
+.project-link { text-decoration: none; }
+.project-arrow { color: var(--muted); font-weight: 400; }
+.project-link:hover .project-arrow { color: var(--blue); }
+.project-domain { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.project-description { margin: .55rem 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.8; }
+.project-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .7rem; font-size: .78rem; color: var(--muted); }
+.project-links a { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .topics-section { padding: 0 0 4rem; }
 .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; margin-top: 1.5rem; }
 .topic { display: block; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; transition: background 150ms ease, color 150ms ease; }
