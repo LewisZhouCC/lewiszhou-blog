@@ -106,19 +106,37 @@ export const ui = {
 export const projects: Record<Locale, readonly ProjectItem[]> = {
   "zh-CN": [
     {
+      name: "FundRadar",
+      domain: "funds.lewiszhou.dev",
+      href: "https://funds.lewiszhou.dev/zh",
+      description: "全球公开监管申报与顶级投资机构公开组合情报，追踪 25 家已核验的全球与中国头部 VC、6,426 家 YC 创业公司，以及每日去噪的美国 SEC EDGAR Form D 运营企业申报，全站 100% 指向官方一手原文链接。",
+      linksLabel: "FundRadar 公开数据索引",
+      links: [
+        { label: "顶级 VC 组合", href: "https://funds.lewiszhou.dev/zh/funds" },
+        { label: "SEC Form D 申报", href: "https://funds.lewiszhou.dev/zh/filings" },
+        { label: "YC 公司目录", href: "https://funds.lewiszhou.dev/zh/yc" },
+      ],
+    },
+    {
       name: "BenchAtlas",
       domain: "bench.lewiszhou.dev",
       href: "https://bench.lewiszhou.dev/zh/",
-      description: "按评测协议严格隔离的 AI 基准索引，拆分模型底座、Agent 框架与单位成本，覆盖 40 个公开榜单。",
+      description: "按评测协议严格隔离的 40 榜 AI 基准索引，拆分模型底座、Agent 框架与单位成本，提供工作负载 TCO 计算器、榜单异动周报与开箱即用 MCP 接入。",
+      linksLabel: "BenchAtlas 核心工具与接口",
+      links: [
+        { label: "TCO 计算器", href: "https://bench.lewiszhou.dev/zh/calculator/" },
+        { label: "榜单周报", href: "https://bench.lewiszhou.dev/zh/digest/" },
+        { label: "MCP 与 API", href: "https://bench.lewiszhou.dev/zh/api-docs/" },
+      ],
     },
     {
       name: "MedRadar",
       domain: "medradar.lewiszhou.dev",
       href: "https://medradar.lewiszhou.dev/",
-      description: "面向循证医学的一手文献与临床试验研究工作台，联动 PubMed、PMC、ClinicalTrials.gov 与 FDA 药品说明书并逐条核验引用。",
+      description: "面向循证医学的一手文献与临床试验研究工作台，覆盖 22 个全球疾病专题库、2,400+ 条核验记录与横跨 76 国的 808 项在研试验，联动美国 FDA、欧盟 EMA、Cochrane 与 PubMed，支持导出医生复诊简报 2.0。",
       linksLabel: "MedRadar 公开循证专题",
       links: [
-        { label: "公开疾病库", href: "https://medradar.lewiszhou.dev/topics" },
+        { label: "22 个公开疾病库", href: "https://medradar.lewiszhou.dev/topics" },
         { label: "抗心磷脂综合征 (APS)", href: "https://medradar.lewiszhou.dev/topics/aps" },
         { label: "IgA 肾病", href: "https://medradar.lewiszhou.dev/topics/iga-nephropathy" },
       ],
@@ -132,21 +150,39 @@ export const projects: Record<Locale, readonly ProjectItem[]> = {
   ],
   en: [
     {
+      name: "FundRadar",
+      domain: "funds.lewiszhou.dev",
+      href: "https://funds.lewiszhou.dev/",
+      description: "Global public regulatory filing and top VC portfolio disclosure intelligence tracking 25 verified global and Chinese VCs, 6,426 Y Combinator companies, and daily denoised SEC EDGAR Form D operating filings with 100% official primary links.",
+      linksLabel: "FundRadar public indexes",
+      links: [
+        { label: "VC Portfolios", href: "https://funds.lewiszhou.dev/funds" },
+        { label: "SEC Form D Filings", href: "https://funds.lewiszhou.dev/filings" },
+        { label: "YC Directory", href: "https://funds.lewiszhou.dev/yc" },
+      ],
+    },
+    {
       name: "BenchAtlas",
       domain: "bench.lewiszhou.dev",
       href: "https://bench.lewiszhou.dev/",
-      description: "Protocol-isolated index across 40 AI benchmarks, separating model weights, agent frameworks, and unit cost.",
+      description: "Protocol-isolated index across 40 AI benchmarks separating model weights, agent frameworks, and unit cost, with a workload TCO calculator, Weekly Digest, and turnkey MCP.",
+      linksLabel: "BenchAtlas tools and feeds",
+      links: [
+        { label: "TCO Calculator", href: "https://bench.lewiszhou.dev/calculator/" },
+        { label: "Weekly Digest", href: "https://bench.lewiszhou.dev/digest/" },
+        { label: "MCP & API", href: "https://bench.lewiszhou.dev/api-docs/" },
+      ],
     },
     {
       name: "MedRadar",
       domain: "medradar.lewiszhou.dev",
-      href: "https://medradar.lewiszhou.dev/",
-      description: "Primary-source clinical literature and trial research workspace connecting PubMed, PMC, ClinicalTrials.gov, and FDA labels with source-verified citations.",
-      linksLabel: "MedRadar public evidence topics",
+      href: "https://medradar.lewiszhou.dev/en",
+      description: "Evidence-cited clinical literature and trial workspace spanning 22 global condition hubs, 2,400+ verified records, and 808 active trials across 76 countries, connecting US FDA, EU EMA, Cochrane, PubMed, and Doctor-Ready Brief 2.0.",
+      linksLabel: "MedRadar public evidence hubs",
       links: [
-        { label: "Public topics", href: "https://medradar.lewiszhou.dev/topics" },
-        { label: "APS", href: "https://medradar.lewiszhou.dev/topics/aps" },
-        { label: "IgA Nephropathy", href: "https://medradar.lewiszhou.dev/topics/iga-nephropathy" },
+        { label: "22 Condition Hubs", href: "https://medradar.lewiszhou.dev/en/topics" },
+        { label: "APS", href: "https://medradar.lewiszhou.dev/en/topics/aps" },
+        { label: "IgA Nephropathy", href: "https://medradar.lewiszhou.dev/en/topics/iga-nephropathy" },
       ],
     },
     {
